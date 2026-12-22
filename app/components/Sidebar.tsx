@@ -47,8 +47,8 @@ const navigation = [
 
 export default function Sidebar() {
   return (
-    <aside className="flex min-h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-5 py-7">
-      <Link href="/" className="mb-10 flex items-center gap-3 rounded-md px-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">
+    <aside className="w-full shrink-0 border-b border-slate-200 bg-white px-4 py-4 sm:px-6 lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r lg:px-5 lg:py-7">
+      <Link href="/" className="mb-4 flex items-center gap-3 rounded-md px-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 lg:mb-10">
         <span aria-hidden="true" className="grid size-9 place-items-center rounded-xl bg-indigo-600 text-lg font-bold text-white">
           J
         </span>
@@ -56,7 +56,7 @@ export default function Sidebar() {
       </Link>
 
       <nav aria-label="Main navigation">
-        <ul className="space-y-1">
+        <ul className="grid grid-cols-2 gap-1 lg:flex lg:flex-col lg:space-y-1">
           {navigation.map(({ label, href, icon }) => {
             const active = href === "/";
 
@@ -65,7 +65,7 @@ export default function Sidebar() {
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
+                  className={`flex min-h-11 w-full items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 lg:gap-3 ${
                     active
                       ? "bg-indigo-50 text-indigo-700"
                       : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
