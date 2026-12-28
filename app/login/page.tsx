@@ -1,3 +1,7 @@
+import { Suspense } from "react";
+import ConfirmationMessage from "./ConfirmationMessage";
+import Link from "next/link";
+
 export default function LoginPage() {
   return (
     <main className="min-h-screen bg-[#F5F7FB] px-7 py-8 sm:px-10 lg:flex lg:items-center lg:justify-center lg:px-12 lg:py-12">
@@ -52,6 +56,10 @@ export default function LoginPage() {
               <span className="hidden lg:inline">Sign in to manage your job applications.</span>
               <span className="lg:hidden">Sign in to manage your applications.</span>
             </p>
+
+            <Suspense fallback={null}>
+              <ConfirmationMessage />
+            </Suspense>
 
             <form className="mt-8">
               <div>
@@ -121,12 +129,12 @@ export default function LoginPage() {
             <p className="mt-7 text-center text-sm text-slate-600">
               <span className="lg:hidden">New here? </span>
               <span className="hidden lg:inline">New to JobTrack? </span>
-              <a
-                href="#create-account"
+              <Link
+                href="/register"
                 className="rounded font-semibold text-[#5B5CEB] hover:text-[#4748C7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B5CEB]"
               >
                 Create an account
-              </a>
+              </Link>
             </p>
             <p className="mt-8 text-center text-xs text-slate-400">
               Secure access to your applications
