@@ -19,6 +19,5 @@ export async function GET(request: Request) {
     return NextResponse.redirect(loginUrl);
   }
 
-  loginUrl.searchParams.set("confirmed", "1");
-  return NextResponse.redirect(loginUrl);
+  return NextResponse.redirect(new URL("/", requestUrl.origin));
 }

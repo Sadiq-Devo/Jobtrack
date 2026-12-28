@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -10,6 +11,7 @@ type Feedback = {
 };
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
 
@@ -47,8 +49,10 @@ export default function RegisterPage() {
       } else if (data.session) {
         setFeedback({
           type: "success",
-          message: "Your account is ready. You can now sign in.",
+          message: "Your account is ready. Opening your dashboard…",
         });
+        router.replace("/");
+        router.refresh();
       } else {
         setFeedback({
           type: "success",
