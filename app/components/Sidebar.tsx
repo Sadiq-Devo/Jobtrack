@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LogoutButton from "./LogoutButton";
 
 const navigation = [
   {
@@ -81,6 +82,7 @@ export default function Sidebar() {
           })}
         </ul>
       </nav>
+      <LogoutButton />
     </aside>
   );
 }
