@@ -1,4 +1,10 @@
-export type ApplicationStatus = "Interview" | "Applied" | "Follow up" | "Rejected";
+export type ApplicationStatus =
+  | "Applied"
+  | "In Review"
+  | "Interview"
+  | "Follow up"
+  | "Offer"
+  | "Rejected";
 
 export type JobApplication = {
   company: string;

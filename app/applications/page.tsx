@@ -1,15 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Sidebar from "../components/Sidebar";
 import { mockApplications, type ApplicationStatus } from "./mock-applications";
 
-const statusOptions: ApplicationStatus[] = ["Interview", "Applied", "Follow up", "Rejected"];
+const statusOptions: ApplicationStatus[] = [
+  "Applied",
+  "In Review",
+  "Interview",
+  "Follow up",
+  "Offer",
+  "Rejected",
+];
 
 const statusStyles: Record<ApplicationStatus, string> = {
   Interview: "bg-emerald-100 text-emerald-800",
   Applied: "bg-violet-100 text-violet-800",
+  "In Review": "bg-amber-100 text-amber-800",
   "Follow up": "bg-orange-100 text-orange-800",
+  Offer: "bg-sky-100 text-sky-800",
   Rejected: "bg-rose-100 text-rose-800",
 };
 
@@ -39,15 +49,13 @@ export default function ApplicationsPage() {
                 <span className="lg:hidden">Manage your job search.</span>
               </p>
             </div>
-            <button
-              type="button"
-              disabled
-              title="Adding applications will be available soon."
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#5B5CEB] px-4 text-sm font-semibold text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-100 sm:w-auto"
+            <Link
+              href="/applications/new"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#5B5CEB] px-4 text-sm font-semibold text-white shadow-sm hover:bg-[#4D4ECD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B5CEB] sm:w-auto"
             >
               <span aria-hidden="true" className="text-lg leading-none">+</span>
               Add application
-            </button>
+            </Link>
           </header>
 
           <div className="mt-7 grid gap-3 sm:grid-cols-[minmax(0,1fr)_190px]">
