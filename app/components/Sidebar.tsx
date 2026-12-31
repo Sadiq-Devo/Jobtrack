@@ -46,7 +46,11 @@ const navigation = [
   },
 ];
 
-export default function Sidebar() {
+type SidebarProps = {
+  activePath?: string;
+};
+
+export default function Sidebar({ activePath = "/" }: SidebarProps) {
   return (
     <aside className="w-full shrink-0 border-b border-slate-200 bg-white px-4 py-4 sm:px-6 lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r lg:px-5 lg:py-7">
       <Link href="/" className="mb-4 flex items-center gap-3 rounded-md px-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 lg:mb-10">
@@ -59,7 +63,7 @@ export default function Sidebar() {
       <nav aria-label="Main navigation">
         <ul className="grid grid-cols-2 gap-1 lg:flex lg:flex-col lg:space-y-1">
           {navigation.map(({ label, href, icon }) => {
-            const active = href === "/";
+            const active = href === activePath;
 
             return (
               <li key={label}>

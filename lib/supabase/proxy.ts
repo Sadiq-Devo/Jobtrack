@@ -31,10 +31,11 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const isAuthenticated = Boolean(data?.claims.sub);
   const pathname = request.nextUrl.pathname;
+  const isProtectedPage = pathname === "/" || pathname === "/applications" || pathname.startsWith("/applications/");
   const isAuthPage = pathname === "/login" || pathname === "/register";
 
   let redirectPath: string | null = null;
-  if (pathname === "/" && !isAuthenticated) {
+  if (isProtectedPage && !isAuthenticated) {
     redirectPath = "/login";
   } else if (isAuthPage && isAuthenticated) {
     redirectPath = "/";

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export type ApplicationStatus = "Interview" | "In Review" | "Rejected" | "Offer";
 
 export type JobApplication = {
@@ -26,7 +28,7 @@ export default function RecentApplications({ applications }: RecentApplicationsP
           <h2 id="recent-applications-heading" className="text-lg font-semibold text-slate-900">Recent Applications</h2>
           <p className="mt-1 text-sm text-slate-500">Keep track of your latest job applications.</p>
         </div>
-        <a href="/applications" className="shrink-0 rounded-md text-sm font-medium text-indigo-600 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">View all</a>
+        <Link href="/applications" className="shrink-0 rounded-md text-sm font-medium text-indigo-600 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">View all</Link>
       </div>
 
       <div className="hidden grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,0.8fr)_auto] gap-4 bg-slate-50/70 px-6 py-3 text-xs font-medium uppercase tracking-wide text-slate-500 sm:grid">
