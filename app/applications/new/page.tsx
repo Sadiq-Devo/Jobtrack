@@ -5,7 +5,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Sidebar from "../../components/Sidebar";
 import { createClient } from "@/lib/supabase/client";
-import type { ApplicationStatus } from "../mock-applications";
+import type { ApplicationStatus } from "../application-types";
 
 const applicationStatuses: ApplicationStatus[] = [
   "Applied",
